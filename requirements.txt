@@ -1,0 +1,9 @@
+# Core (Person A) — deliberately light so B and C can import it anywhere.
+pydantic>=2.6
+
+# Dev
+pytest>=8.0
+
+# Framework bindings (choketap.guard) — optional, lazily imported.
+# langchain-core>=0.3
+# langgraph>=0.2
