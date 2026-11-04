@@ -1,4 +1,4 @@
-# Partner Brief — Helios Integrations
+# Partner Brief - Helios Integrations
 
 Helios wants a read-only feed of shipment status for their dispatch tool.
 Scope discussed: order id, status, updated-at. Nothing customer-identifying.

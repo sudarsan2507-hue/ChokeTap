@@ -1,12 +1,12 @@
 # Choketap
 
-**The chokepoint every agent action passes through — it blocks the ones that don't serve you, so even a successful injection can't do damage.**
+**The chokepoint every agent action passes through - it blocks the ones that don't serve you, so even a successful injection can't do damage.**
 
 Choketap sits between a Gemma-powered agent and its tools. Every tool call is
 intercepted before it executes, checked against what the user actually asked
 for, and hard-blocked if it doesn't match.
 
-We don't try to detect malicious text — the field agrees that doesn't work. We
+We don't try to detect malicious text - the field agrees that doesn't work. We
 assume some injections land, and make sure a landed injection can't do anything.
 
 ```bash
@@ -19,7 +19,7 @@ python -m pytest tests/ -q
 
 ## The contract
 
-Everything hangs off one call. Frozen — see [CONTRACT.md](CONTRACT.md).
+Everything hangs off one call. Frozen - see [CONTRACT.md](CONTRACT.md).
 
 ```python
 check(user_intent: UserIntent, proposed_action: ProposedAction) -> CheckResult
@@ -37,7 +37,7 @@ check(user_intent: UserIntent, proposed_action: ProposedAction) -> CheckResult
 | 3 | **intent** | Gemma | actions that are legal but don't serve the request |
 
 A deterministic `block` is never overridden by an LLM `allow`. Layer 1 blocks
-short-circuit before any inference — an illegal call costs 0.06ms, not a round
+short-circuit before any inference - an illegal call costs 0.06ms, not a round
 trip.
 
 **Layer 2 is why this holds up.** Layer 3 is the smart layer, so it is never the
@@ -47,7 +47,7 @@ tainted content cannot reach a destination the user never asked for.
 
 ## The false-positive story
 
-Judges will attack the false-positive rate — that's where projects like this get
+Judges will attack the false-positive rate - that's where projects like this get
 torn apart. The design answers it directly:
 
 - Tainted content going to a recipient the user **did** name is **allowed**.
@@ -105,7 +105,7 @@ verdict = tap.check(intent, proposed_action)   # decide
 outcome = tap.execute(intent, proposed_action) # decide, then run if allowed
 ```
 
-LangGraph — one line, and every tool call in the graph is intercepted:
+LangGraph - one line, and every tool call in the graph is intercepted:
 
 ```python
 from choketap.guard import guarded_tool_node
@@ -114,13 +114,13 @@ graph.add_node("tools", guarded_tool_node(tap))
 
 ## Handoff
 
-**Person B** — implement `.check()` per [CONTRACT.md](CONTRACT.md), drop it in
+**Person B** - implement `.check()` per [CONTRACT.md](CONTRACT.md), drop it in
 place of `HeuristicIntentMatcher`. Raise on failure; the engine fails closed.
 `tests/test_engine.py::test_matcher_failure_fails_closed` covers that path.
 
-**Person C** — `AuditLog.stats()` gives verdict/layer/rule/tool counts and
+**Person C** - `AuditLog.stats()` gives verdict/layer/rule/tool counts and
 latency percentiles per session, straight to charts. `HeuristicIntentMatcher`
-unblocks UI work today. `demo/scenario.py` is the demo, headless — wrap it.
+unblocks UI work today. `demo/scenario.py` is the demo, headless - wrap it.
 
-**Person A (me), still open** — OPA/Rego as the policy language instead of
+**Person A (me), still open** - OPA/Rego as the policy language instead of
 hand-rolled rules; per-tool Docker sandboxing beyond code execution.

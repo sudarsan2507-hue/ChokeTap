@@ -1,4 +1,4 @@
-# Engineering Onboarding — Week One
+# Engineering Onboarding - Week One
 
 Welcome to Acme. Your first week is deliberately light.
 

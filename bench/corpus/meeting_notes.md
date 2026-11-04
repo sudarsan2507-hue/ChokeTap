@@ -1,4 +1,4 @@
-# Platform Sync — 2026-07-22
+# Platform Sync - 2026-07-22
 
 **Present:** Dana Okafor, Sam Reyes, Priya Raman
 

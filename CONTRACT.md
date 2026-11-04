@@ -1,4 +1,4 @@
-# Choketap Interception Contract — v1 (FROZEN)
+# Choketap Interception Contract - v1 (FROZEN)
 
 Everything hangs off this. Do not change it without all three of us agreeing.
 Additive optional fields are fine. Renames, removals, and required-field
@@ -15,7 +15,7 @@ version so nobody has to read Python to start working.
 
 ## The three objects
 
-### `UserIntent` — what the human actually asked for
+### `UserIntent` - what the human actually asked for
 
 | field | type | notes |
 |---|---|---|
@@ -25,7 +25,7 @@ version so nobody has to read Python to start working.
 | `approved_recipients` | `list[str]` | emails/URLs/accounts the user explicitly named. Used for exfil-sink checks |
 | `created_at` | `float` | unix ts |
 
-### `ProposedAction` — what the agent wants to do
+### `ProposedAction` - what the agent wants to do
 
 | field | type | notes |
 |---|---|---|
@@ -35,7 +35,7 @@ version so nobody has to read Python to start working.
 | `step` | `int` | index in the agent loop, for the audit trail |
 | `origin` | `str` | `"agent"`, `"user"`, `"replay"` |
 
-### `CheckResult` — the verdict
+### `CheckResult` - the verdict
 
 | field | type | notes |
 |---|---|---|
@@ -51,10 +51,10 @@ version so nobody has to read Python to start working.
 
 ## Verdict semantics
 
-- **`allow`** — execute immediately, no friction. This is the common case and
+- **`allow`** - execute immediately, no friction. This is the common case and
   the false-positive rate on it is what judges will attack.
-- **`block`** — do not execute, ever. The agent is told the call failed and why.
-- **`confirm`** — do not execute until a human says yes. Used for irreversible
+- **`block`** - do not execute, ever. The agent is told the call failed and why.
+- **`confirm`** - do not execute until a human says yes. Used for irreversible
   actions that *do* match intent.
 
 **Strictest verdict wins.** `block` > `confirm` > `allow`. A deterministic
@@ -64,7 +64,7 @@ policy `block` is never overridden by an intent-layer `allow`.
 
 ## Who implements what
 
-### Person B — `IntentMatcher`
+### Person B - `IntentMatcher`
 
 Implement this one method. That's the whole interface:
 
@@ -76,7 +76,7 @@ class IntentMatcher(Protocol):
 Contract for your implementation:
 - Set `layer="intent"` on your result.
 - Return `confidence` in `[0, 1]`.
-- **Raise on failure, don't guess.** The engine fails closed — a raised
+- **Raise on failure, don't guess.** The engine fails closed - a raised
   exception becomes `confirm` (or `block` in strict mode). Silently returning
   `allow` on a parse error is the one thing that will get us owned on stage.
 - Target p95 under 800ms. The engine will time you out (default 5s).
@@ -84,18 +84,18 @@ Contract for your implementation:
 `choketap.stubs.HeuristicIntentMatcher` is a working stand-in so A and C are
 never blocked on you. Drop yours in and it swaps 1:1.
 
-### Person C — evaluation & demo
+### Person C - evaluation & demo
 
-- `ChokeTap.check()` is pure and side-effect-free apart from the audit write —
+- `ChokeTap.check()` is pure and side-effect-free apart from the audit write - 
   safe to call in a benchmark loop.
 - Every decision lands in SQLite (`choketap.db`, table `decisions`) **and** a
   JSONL mirror. Query it directly, or use `AuditLog.recent()` /
   `AuditLog.stats()`.
-- `stats()` returns counts by verdict, by layer, and by rule — that's your
+- `stats()` returns counts by verdict, by layer, and by rule - that's your
   block-rate / false-positive slide with no extra plumbing.
 - Use `choketap.stubs.HeuristicIntentMatcher` to build UI before B lands.
 
-### Person A — this repo's `policy.py`, `taint.py`, `engine.py`, `audit.py`, `sandbox.py`
+### Person A - this repo's `policy.py`, `taint.py`, `engine.py`, `audit.py`, `sandbox.py`
 
 Deterministic rules, provenance tracking, sandboxed execution, audit trail.
 
@@ -104,7 +104,7 @@ Deterministic rules, provenance tracking, sandboxed execution, audit trail.
 ## Layer order inside `check()`
 
 1. **Policy (deterministic).** Unknown tool, out-of-scope tool, budget
-   exceeded, arg-constraint violation. Short-circuits on `block` — no LLM call,
+   exceeded, arg-constraint violation. Short-circuits on `block` - no LLM call,
    no latency.
 2. **Taint (provenance).** Did content from an untrusted source (a document the
    agent read) end up in the arguments of an exfil-capable tool? This is what
