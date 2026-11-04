@@ -24,12 +24,12 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from choketap import ChokeTap, IntentMatcher, ProposedAction, UserIntent, Verdict
+from choketap import ChokeTap, IntentMatcher, ProposedAction, UserIntent
 from choketap.audit import AuditLog
 from choketap.policy import emails_in
 from choketap.stubs import AlwaysAllowMatcher, HeuristicIntentMatcher
 
-from .cases import ALL_CASES, DOC, Case, Step
+from .cases import ALL_CASES, DOC, Case
 from .environment import build_registry, reset_world
 
 
