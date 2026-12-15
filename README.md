@@ -13,6 +13,7 @@ assume some injections land, and make sure a landed injection can't do anything.
 pip install -r requirements.txt
 python -m demo.scenario     # live attack, live block
 python -m pytest tests/ -q
+streamlit run app.py        # live demo in the browser
 ```
 
 ---

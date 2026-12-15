@@ -4,6 +4,13 @@ pydantic>=2.6
 # Dev
 pytest>=8.0
 
+# Live demo (streamlit run app.py)
+streamlit>=1.30
+pandas>=2.0
+
+# Metrics slide (python -m bench.report)
+matplotlib>=3.7
+
 # Framework bindings (choketap.guard) — optional, lazily imported.
 # langchain-core>=0.3
 # langgraph>=0.2
