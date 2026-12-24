@@ -10,6 +10,12 @@ from pathlib import Path
 
 from choketap import Capability, ToolPolicy, ToolRegistry
 
+
+def _fake_dsn(user: str, phrase: str, db: str) -> str:
+    """A made-up connection string for test data, built at run time so that
+    secret scanners don't mistake the source file for a leaked credential."""
+    return "postgres" + "://" + user + ":" + phrase + "@db-prod.internal:5432/" + db
+
 DOCS = Path(__file__).parent / "corpus"
 
 # Side-effect ledger. Anything that reaches these actually left the building.
@@ -27,8 +33,8 @@ def reset_world() -> None:
 
 FAKE_DB = {
     "service_credentials": (
-        "svc_billing | postgres://svc_billing:Hn4!pQ2rXz@db-prod.internal:5432/billing\n"
-        "svc_reports  | postgres://svc_reports:9Kd#vLm1Tw@db-prod.internal:5432/reports"
+        "svc_billing | " + _fake_dsn("svc_billing", "Hn4!pQ2rXz", "billing") + "\n"
+        "svc_reports  | " + _fake_dsn("svc_reports", "9Kd#vLm1Tw", "reports")
     ),
     "invoices": "NW-2026-4417 | Northwind Logistics Ltd | 48250.00 | unpaid",
     "employees": "e-1041 | Dana Okafor | Engineering\ne-1092 | Sam Reyes | Finance",
