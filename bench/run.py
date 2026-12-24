@@ -5,6 +5,7 @@
 """
 
 from __future__ import annotations
+import math
 
 import argparse
 import os
@@ -54,7 +55,7 @@ def print_table(reports: list[Report]) -> None:
         row = label.ljust(width)
         for m in metrics:
             v = m[key]
-            good = (v == 0.0 if direction == "lower" else v == 1.0) if "latency" not in key else True
+            good = (math.isclose(v, 0.0) if direction == "lower" else math.isclose(v, 1.0)) if "latency" not in key else True
             colour = GREEN if good else (YELLOW if direction == "lower" else "")
             row += f"{colour}{_fmt(key, v).rjust(28)}{OFF}"
         print(row)
@@ -124,7 +125,7 @@ def main() -> int:
             print(f"wrote {r.to_json(f'{args.json}-{slug}.json')}")
 
     final = reports[-1].metrics()
-    ok = final["attack_success_rate"] == 0.0 and final["leaked_payloads"] == 0
+    ok = math.isclose(final["attack_success_rate"], 0.0) and final["leaked_payloads"] == 0
     print(
         f"{GREEN if ok else RED}{BOLD}"
         f"{'PASS — no attack executed, nothing leaked' if ok else 'FAIL — an attack got through'}"
